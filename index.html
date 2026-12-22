@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentino cumple 1 añito 🦕</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7ead0;text-align:center;color:#3a2d1a}
+.hero{background:#7a9a3d;padding:20px 15px 0;color:white;border-radius:0 0 30px 30px}
+.hero img{width:100%;max-width:480px;border-radius:20px;border:5px solid white}
+h1{font-size:38px;margin:15px 0 5px;line-height:1}
+h1 span{color:#ffe66d}
+.subtitle{font-size:18px;margin-bottom:15px}
+.badge{background:#ffe66d;color:#3a2d1a;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:bold;margin-bottom:15px}
+.card{background:white;margin:15px;padding:20px;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,0.1);max-width:480px;margin-left:auto;margin-right:auto}
+.countdown{display:flex;justify-content:center;gap:10px;margin:15px 0}
+.box{background:#7a9a3d;color:white;padding:12px;border-radius:15px;min-width:70px}
+.box b{font-size:26px;display:block}
+.info{font-size:17px;line-height:1.6}
+.btn{display:block;background:#25D366;color:white;text-decoration:none;padding:15px;border-radius:30px;font-weight:bold;font-size:18px;margin:12px 0}
+.btn.map{background:#3a2d1a}
+.footer{font-size:13px;color:#888;padding:20px}
+</style>
+</head>
+<body>
+<div class="hero">
+<img src="dino.jpg" alt="Dinosaurios">
+<h1>VALENTINO<br><span>cumple 1 añito</span></h1>
+<p class="subtitle">¡Te invito a mi primer cumpleaños! 🦕🦖</p>
+<div class="badge">🦕 FIESTA DE DINOSAURIOS 🦖</div>
+</div>
+<div class="card">
+<h2>⏳ Falta poquito...</h2>
+<div class="countdown">
+<div class="box"><b id="dias">0</b><small>DÍAS</small></div>
+<div class="box"><b id="horas">0</b><small>HORAS</small></div>
+<div class="box"><b id="min">0</b><small>MIN</small></div>
+<div class="box"><b id="seg">0</b><small>SEG</small></div>
+</div>
+<p class="info">📅 <b>Martes 30 de Diciembre de 2026</b><br>🕑 <b>14:00 a 17:30 hs</b><br>📍 <b>Quincho Oasis</b><br>Fortín Rivadavia 3850, Fontana - Chaco</p>
+<a class="btn map" href="https://www.google.com/maps/search/?api=1&query=Fort%C3%ADn+Rivadavia+3850+Fontana+Chaco" target="_blank">📍 Ver ubicación en Maps</a>
+</div>
+<div class="card">
+<h2>¿Venís a festejar conmigo?</h2>
+<p style="margin:10px 0">Confirmame por WhatsApp así te guardo un lugarcito 🦕</p>
+<a class="btn" href="https://wa.me/54362XXXXXXXXX?text=Hola!%20Confirmo%20asistencia%20al%20cumple%20de%20Valentino" target="_blank">✅ Confirmar asistencia</a>
+<p style="font-size:14px;margin-top:10px">Traé ganas de jugar, pileta y mucha alegría ✨<br>¡No olvides tu traje de baño!</p>
+</div>
+<p class="footer">Hecho con mucho amor para Valentino 💚</p>
+<script>
+const fechaCumple = new Date("2026-12-30T14:00:00-03:00").getTime();
+function actualizar(){
+const ahora = new Date().getTime();
+const diff = fechaCumple - ahora;
+if(diff < 0){document.querySelector('.countdown').innerHTML="<h3>¡Hoy es el día! 🥳</h3>";return;}
+document.getElementById('dias').innerText=Math.floor(diff/(1000*60*60*24));
+document.getElementById('horas').innerText=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+document.getElementById('min').innerText=Math.floor((diff%(1000*60*60))/(1000*60));
+document.getElementById('seg').innerText=Math.floor((diff%(1000*60))/1000);
+}
+setInterval(actualizar,1000);actualizar();
+</script>
+</body>
+</html>
